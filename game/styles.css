@@ -1,0 +1,78 @@
+/* WORD TIDE look: deep sea, foam, and big sun-yellow letter tiles.
+   No images, no fonts to fetch: system type stack only, CSS only. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: "Trebuchet MS", Verdana, system-ui, sans-serif;
+  color: #fff8e7;
+  background: linear-gradient(180deg, #062a44 0%, #0a4a6b 45%, #0e6b7a 100%);
+  background-attachment: fixed;
+}
+#app { max-width: 1180px; margin: 0 auto; padding: 10px 20px 10px; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Header */
+.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.logo { font-size: 34px; font-weight: 900; letter-spacing: 1px; color: #ffd94d; text-shadow: 0 2px 0 #7a4d00; }
+.round-badge { font-size: 20px; font-weight: 800; background: #083048; border: 2px solid #57c7e8; border-radius: 999px; padding: 6px 14px; }
+.theme-badge { font-size: 20px; font-weight: 800; background: #ffb703; color: #231303; border-radius: 999px; padding: 6px 14px; }
+.score-box { margin-left: auto; text-align: right; background: #083048; border: 2px solid #ffd94d; border-radius: 12px; padding: 4px 16px; }
+.score-num { font-size: 34px; font-weight: 900; color: #ffd94d; }
+.score-label { font-size: 15px; font-weight: 800; margin-left: 8px; letter-spacing: 1px; }
+.combo { display: block; font-size: 16px; font-weight: 900; color: #ff8c42; }
+
+/* Tide bar */
+.tidebar { margin-top: 8px; height: 22px; background: #04202f; border: 2px solid #57c7e8; border-radius: 999px; overflow: hidden; }
+.tidebar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #2ec4b6, #57c7e8); transition: width 0.2s linear; }
+.tidebar-fill.low { background: #ff5d5d; }
+.tidebar-label { font-size: 17px; font-weight: 800; letter-spacing: 2px; margin: 4px 2px 0; color: #bfeef7; }
+
+/* Tide area with drifting tiles */
+.tide { position: relative; height: 214px; margin-top: 6px; border: 3px solid #57c7e8; border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02)); overflow: hidden; }
+.tile { position: absolute; width: 62px; height: 62px; margin-left: -31px; border: 3px solid #7a4d00; border-radius: 14px; background: #ffd94d; color: #231303; font-size: 34px; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 4px 0 #7a4d00; }
+.tile:hover { background: #ffe98a; transform: scale(1.08); }
+.tile.sinking { opacity: 0.35; border-style: dashed; }
+
+/* Tray */
+.tray-wrap { margin-top: 12px; }
+.tray-label { font-size: 16px; font-weight: 800; letter-spacing: 1px; color: #bfeef7; }
+.tray { display: flex; gap: 8px; min-height: 64px; margin-top: 6px; }
+.tray-letter { width: 56px; height: 56px; line-height: 56px; text-align: center; font-size: 34px; font-weight: 900; background: #fff8e7; color: #062a44; border-radius: 10px; }
+.tray-letter.empty { background: transparent; color: #57c7e8; border: 2px dashed #57c7e8; }
+.tray-actions { display: flex; gap: 10px; margin-top: 8px; }
+.btn { font-family: inherit; font-size: 19px; font-weight: 900; letter-spacing: 0.5px; padding: 10px 22px; border-radius: 12px; border: 3px solid #fff8e7; background: #083048; color: #fff8e7; cursor: pointer; }
+.btn:hover { background: #0a4a6b; }
+.btn.primary { background: #ffb703; color: #231303; border-color: #7a4d00; box-shadow: 0 4px 0 #7a4d00; }
+.btn.primary:hover { background: #ffd94d; }
+.btn.big { font-size: 23px; padding: 14px 28px; margin-top: 14px; width: 100%; }
+
+/* Feedback + history */
+.feedback { min-height: 42px; margin-top: 8px; font-size: 26px; font-weight: 900; text-align: center; }
+.feedback.show.good { color: #7bf1a8; }
+.feedback.show.theme { color: #ffd94d; font-size: 30px; }
+.feedback.show.bad { color: #ff9d9d; }
+.history-title { font-size: 16px; letter-spacing: 2px; margin: 6px 0; color: #bfeef7; }
+#history { display: flex; flex-wrap: wrap; gap: 8px; }
+.history-empty { font-size: 18px; color: #dff6fb; }
+.history-row { display: flex; gap: 10px; align-items: baseline; background: #083048; border: 2px solid #57c7e8; border-radius: 10px; padding: 6px 12px; font-size: 20px; }
+.history-word { font-weight: 900; letter-spacing: 1px; }
+.history-kind { font-size: 14px; font-weight: 800; color: #ffd94d; }
+.history-points { font-weight: 900; color: #7bf1a8; }
+.hint { margin-top: 8px; font-size: 16px; color: #dff6fb; text-align: center; }
+
+/* Overlay screens (how-to / round end / final) */
+.overlay { display: none; position: fixed; inset: 0; background: rgba(3, 24, 38, 0.82); z-index: 10; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 24px 16px; }
+.overlay.visible { display: flex; }
+.card { width: min(880px, 96vw); background: linear-gradient(180deg, #0a4a6b, #083048); border: 4px solid #ffd94d; border-radius: 22px; padding: 26px 34px 30px; text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,0.5); }
+.card-kicker { font-size: 18px; font-weight: 900; letter-spacing: 3px; color: #57c7e8; }
+.card-title { font-size: 62px; margin: 6px 0; line-height: 1.05; color: #ffd94d; text-shadow: 0 3px 0 #7a4d00; }
+.card-sub { font-size: 23px; font-weight: 700; margin: 4px 0 14px; }
+.howto { text-align: left; margin: 0 auto; max-width: 720px; padding-left: 4px; list-style: none; }
+.howto-step { font-size: 20px; line-height: 1.35; margin: 10px 0; }
+.howto-step strong { color: #ffd94d; }
+.twist { margin: 16px auto 0; max-width: 720px; font-size: 21px; line-height: 1.35; background: #ffb703; color: #231303; border-radius: 12px; padding: 12px 16px; text-align: left; }
+.rounds-line { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; margin: 16px 0 4px; }
+.controls-line { font-size: 17px; color: #dff6fb; margin: 4px 0 0; }
+.big-score { font-size: 84px; font-weight: 900; color: #ffd94d; line-height: 1; margin: 8px 0; }
+.end-stats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 10px 0 4px; }
+.end-stat { font-size: 21px; font-weight: 800; background: #04202f; border: 2px solid #57c7e8; border-radius: 10px; padding: 10px 16px; }
